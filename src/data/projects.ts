@@ -64,6 +64,14 @@ export const projects: Project[] = [
       { file: "JWP 147.jpg", width: 3000, height: 2001 },
       { file: "2P0A6407.mp4", width: 1600, height: 900 },
     ],
+    caseStudy: {
+      audience: "Endorphins Running’s Instagram followers and Citius Mag’s viewers",
+      goal: "Capture Endorphins athletes racing the NYC Marathon with real emotion.",
+      approach: "I claimed a spot on the course early and worked the runners as they came through Brooklyn, watching for Endorphins athletes and catching their reactions to the crowd in photo and video.",
+      challenge: "There was no dedicated cheer zone, so the spot had to be claimed early, and with so many runners on the course it was hard to pick out our athletes in time.",
+      results: "Strong coverage of the Endorphins athletes, delivered for both Endorphins’ Instagram and Citius Mag.",
+      takeaways: ["Bring more power banks than you think you need. Marathon day is long."],
+    },
   },
   {
     slug: "usatf-indoor-championships-2026",

@@ -10,14 +10,32 @@ export default function AboutView() {
             <Photo dir="info" photo={info.portrait} alt={`Portrait of ${site.shortName}`} priority sizes="(max-width: 720px) 100vw, 25vw" />
           </figure>
         )}
-        <h1 className="mono about-h1">About</h1>
+        {site.portfolioMode && <h1 className="mono about-h1">About</h1>}
         <div className="info-bio">
           {info.bio.map((para) => <p key={para}>{para}</p>)}
         </div>
-        <h2 className="mono">Goals</h2>
-        <p className="about-goals">{info.goals}</p>
+        {site.portfolioMode && (
+          <>
+            <h2 className="mono">Goals</h2>
+            <p className="about-goals">{info.goals}</p>
+          </>
+        )}
       </div>
       <div>
+        {!site.portfolioMode && (
+          <>
+            <h2 className="mono">Contact</h2>
+            <ul>
+              {info.links.filter((l) => l.href).map((l) => (
+                <li key={l.label}>
+                  <span className="mono">{l.label}</span>
+                  <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{l.text}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {site.portfolioMode && (<>
         <h2 className="mono">Experience</h2>
         <ul className="about-list">
           {info.experience.map((e) => (
@@ -41,6 +59,7 @@ export default function AboutView() {
         <ul>{info.skills.map((s) => <li key={s}>{s}</li>)}</ul>
         <h2 className="mono">Gear</h2>
         <ul>{info.gear.map((g) => <li key={g}>{g}</li>)}</ul>
+        </>)}
         {info.clients.length > 0 && (
           <>
             <h2 className="mono">Clients</h2>

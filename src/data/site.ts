@@ -8,7 +8,14 @@ export const site = {
   description:
     "Jake Weinberg is a sports photographer and videographer in Summit, NJ, specializing in track and field, running and athlete-driven brand content for NYC-area brands and media.",
   // Leave empty to hide the phone number everywhere.
-  phone: "", // e.g. "(908) 555-0123"
+  phone: "(908) 666-5312",
+
+  // ── Class portfolio mode (MKTG 235, Fall 2026) ──
+  // true: home intro + buttons, Work / About / Contact menu, case studies on
+  //       project pages, and experience / education / skills on About.
+  // false: back to the regular site. Every project, photo and case study stays
+  //        saved in the data files; they just stop showing.
+  portfolioMode: true,
   location: "Summit, New Jersey",
   email: "hello@jakeweinberg.com",
 

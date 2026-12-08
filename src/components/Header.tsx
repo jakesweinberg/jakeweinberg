@@ -5,13 +5,20 @@ import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 import { hasBts } from "@/lib/work";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/projects/", label: "Work" },
-  ...(hasBts ? [{ href: "/bts/", label: "BTS" }] : []),
-  { href: "/about/", label: "About" },
-  { href: "/contact/", label: "Contact" },
-];
+const links = site.portfolioMode
+  ? [
+      { href: "/", label: "Home" },
+      { href: "/projects/", label: "Work" },
+      ...(hasBts ? [{ href: "/bts/", label: "BTS" }] : []),
+      { href: "/about/", label: "About" },
+      { href: "/contact/", label: "Contact" },
+    ]
+  : [
+      { href: "/", label: "Home" },
+      { href: "/projects/", label: "Projects" },
+      ...(hasBts ? [{ href: "/bts/", label: "BTS" }] : []),
+      { href: "/info/", label: "Info" },
+    ];
 
 export default function Header() {
   const path = usePathname();

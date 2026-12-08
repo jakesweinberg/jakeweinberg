@@ -428,7 +428,7 @@ main { min-height: 70vh; }
 .clip.fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* Home intro + calls to action (under the reel) */
-.h3-stage { height: calc(100svh - 260px); }
+.h3-hero.with-intro .h3-stage { height: calc(100svh - 260px); }
 .home-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; padding: 20px 0 8px; }
 .home-intro-text { margin: 0; max-width: 60ch; font-size: clamp(16px, 1.5vw, 20px); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
 .home-ctas { display: flex; gap: 10px; flex: none; }
@@ -436,7 +436,7 @@ main { min-height: 70vh; }
 .cta span { transition: transform .2s; }
 .cta:hover span { transform: translateX(3px); }
 .cta-ghost { background: transparent; color: var(--ink); }
-@media (max-width: 720px) { .h3-stage { height: 60svh; } .h3-hero { height: auto; } }
+@media (max-width: 720px) { .h3-hero.with-intro .h3-stage { height: 60svh; } .h3-hero.with-intro { height: auto; } }
 
 /* About */
 .about-h1 { margin: 0 0 12px; }

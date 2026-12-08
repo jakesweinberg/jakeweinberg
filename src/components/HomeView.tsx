@@ -81,7 +81,7 @@ function Slideshow({ items }: { items: Project[] }) {
 
   return (
     <section className="h3">
-      <div className="h3-hero">
+      <div className={site.portfolioMode ? "h3-hero with-intro" : "h3-hero"}>
       <Link href={href(p)} className="h3-stage peek-stack" aria-label={p.title}>
         {frames.map((f, n) => (
           <div key={`${f.p.slug}/${f.ph.file}`} className={n === i ? "on" : ""}>
@@ -89,7 +89,7 @@ function Slideshow({ items }: { items: Project[] }) {
           </div>
         ))}
       </Link>
-      <HomeIntro />
+      {site.portfolioMode && <HomeIntro />}
       </div>
       <h2 className="h3-label mono">Recent work</h2>
       <div className="h3-grid">
@@ -165,7 +165,7 @@ export default function HomeView({ variant = site.homeStyle }: { variant?: HomeS
 
   return (
     <>
-      <div className="wrap"><HomeIntro /></div>
+      {site.portfolioMode && <div className="wrap"><HomeIntro /></div>}
       {body}
       <div className="wrap home-more">
         <Link href="/projects/" className="mono">All projects →</Link>

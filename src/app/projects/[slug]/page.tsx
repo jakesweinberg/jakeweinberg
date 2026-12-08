@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound();
   const { prev, next } = neighbours(p.slug);
 
-  const cs = p.caseStudy;
+  const cs = site.portfolioMode ? p.caseStudy : undefined;
   const rows = photoRows(p.photos);
   const n = (ph: PhotoT) => p.photos.indexOf(ph) + 1;
 
