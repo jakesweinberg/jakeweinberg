@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import ProjectList from "@/components/ProjectList";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = {
+  title: "Work",
+  description: "Sports, track and field and running photography and video projects by Jake Weinberg, for brands and media including Citius Mag.",
+  alternates: { canonical: "/projects/" },
+};
 
 export default function Projects() {
   return (

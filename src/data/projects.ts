@@ -32,6 +32,15 @@ export type Project = {
   // .jpg of the same name beside it as the still shown while it loads.
   coverVideo?: { file: string; width: number; height: number };
   photos: Photo[];
+  // Optional case study shown under the photos. Each part is hidden when left out.
+  caseStudy?: {
+    audience?: string; // who the work was for
+    goal?: string; // what the client needed
+    approach?: string; // strategy and how you shot it
+    challenge?: string; // what made it hard
+    results?: string; // what happened: delivery speed, how it was used, numbers
+    takeaways?: string[]; // 2-3 lessons
+  };
 };
 
 export const projects: Project[] = [

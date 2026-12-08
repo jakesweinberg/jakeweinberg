@@ -15,10 +15,11 @@ export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug })
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  const description = p.summary ?? `${p.title}${p.client ? ` for ${p.client}` : ""}, ${dateOf(p)}. Photographed by Jake Weinberg.`;
+  const description = p.summary ?? `${p.title}${p.client ? ` for ${p.client}` : ""}, ${dateOf(p)}. Sports photography and video by Jake Weinberg.`;
   return {
     title: p.title,
     description,
+    alternates: { canonical: `/projects/${p.slug}/` },
     openGraph: { siteName: site.name, type: "website", description, images: [src(dirOf(p), coverOf(p).file)] },
   };
 }
@@ -28,6 +29,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound();
   const { prev, next } = neighbours(p.slug);
 
+  const cs = p.caseStudy;
   const rows = photoRows(p.photos);
   const n = (ph: PhotoT) => p.photos.indexOf(ph) + 1;
 
@@ -43,8 +45,16 @@ export default async function ProjectPage({ params }: Props) {
           {site.showCategories && p.category && (<><dt>Category</dt><dd style={{ color: "var(--ink)" }}>{p.category}</dd></>)}
           <dt>Date</dt><dd style={{ color: "var(--ink)" }}>{dateOf(p)}</dd>
           {p.location && (<><dt>Location</dt><dd style={{ color: "var(--ink)" }}>{p.location}</dd></>)}
+          {cs?.audience && (<><dt>Audience</dt><dd style={{ color: "var(--ink)" }}>{cs.audience}</dd></>)}
         </dl>
       </header>
+
+      {cs?.goal && (
+        <section className="cs-goal wrap">
+          <h2 className="mono">The goal</h2>
+          <p>{cs.goal}</p>
+        </section>
+      )}
 
       <div className="p-photos">
         {rows.map((row, r) => (
@@ -67,6 +77,23 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         ))}
       </div>
+
+      {cs && (cs.approach || cs.challenge || cs.results || cs.takeaways?.length) && (
+        <section className="cs wrap" aria-label="Case study">
+          <h2 className="mono cs-label">Case study</h2>
+          <div className="cs-grid">
+            {cs.approach && (<div><h3>Approach</h3><p>{cs.approach}</p></div>)}
+            {cs.challenge && (<div><h3>Challenge</h3><p>{cs.challenge}</p></div>)}
+            {cs.results && (<div><h3>Results</h3><p>{cs.results}</p></div>)}
+          </div>
+          {cs.takeaways && cs.takeaways.length > 0 && (
+            <div className="cs-takeaways">
+              <h3>Key takeaways</h3>
+              <ol>{cs.takeaways.map((t) => <li key={t}>{t}</li>)}</ol>
+            </div>
+          )}
+        </section>
+      )}
 
       <nav className="pager">
         {prev && (

@@ -7,9 +7,10 @@ import { hasBts } from "@/lib/work";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/projects/", label: "Projects" },
+  { href: "/projects/", label: "Work" },
   ...(hasBts ? [{ href: "/bts/", label: "BTS" }] : []),
-  { href: "/info/", label: "Info" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Contact" },
 ];
 
 export default function Header() {

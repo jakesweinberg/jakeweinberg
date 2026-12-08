@@ -13,8 +13,9 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s · ${site.name}` },
-  description: site.tagline,
+  title: { default: `${site.shortName} | Track and Field & Sports Photographer, NYC and NJ`, template: `%s · ${site.shortName} | Sports Photographer` },
+  description: site.description,
+  alternates: { canonical: "/" },
   // Link previews (iMessage, Instagram DMs, LinkedIn) use the newest project's cover.
   openGraph: { siteName: site.name, type: "website", images: projects[0] ? [src(dirOf(projects[0]), coverOf(projects[0]).file)] : [] },
   twitter: { card: "summary_large_image" },

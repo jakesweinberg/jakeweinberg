@@ -42,6 +42,21 @@ const FRAME_MS_REDUCED = 2000; // for visitors who ask their device for less mot
 const PER_PROJECT = 6;
 const AHEAD = 4; // frames loaded ahead of the one showing
 
+function HomeIntro() {
+  return (
+    <div className="home-intro">
+      <h1 className="home-intro-text">{site.homeIntro}</h1>
+      <div className="home-ctas">
+        {site.homeCtas.map((c, n) => (
+          <Link key={c.href} href={c.href} className={n === 0 ? "cta" : "cta cta-ghost"}>
+            {c.label} <span aria-hidden>→</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Slideshow({ items }: { items: Project[] }) {
   const frames = items.flatMap((p) => stillsOf(p).slice(0, PER_PROJECT).map((ph) => ({ p, ph })));
   const [i, setI] = useState(0);
@@ -74,6 +89,7 @@ function Slideshow({ items }: { items: Project[] }) {
           </div>
         ))}
       </Link>
+      <HomeIntro />
       </div>
       <h2 className="h3-label mono">Recent work</h2>
       <div className="h3-grid">
@@ -149,6 +165,7 @@ export default function HomeView({ variant = site.homeStyle }: { variant?: HomeS
 
   return (
     <>
+      <div className="wrap"><HomeIntro /></div>
       {body}
       <div className="wrap home-more">
         <Link href="/projects/" className="mono">All projects →</Link>
