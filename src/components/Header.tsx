@@ -24,7 +24,7 @@ export default function Header() {
   const path = usePathname();
   return (
     <header className="header">
-      <Link href="/" className="brand">{site.shortName}</Link>
+      <Link href="/" className="brand"><span className="brand-mark" aria-hidden>JW</span>{site.shortName}</Link>
       <nav className="nav">
         {links.map((l) => (
           <Link key={l.href} href={l.href} aria-current={(l.href === "/" ? path === "/" : path.startsWith(l.href.slice(0, -1))) ? "page" : undefined}>
